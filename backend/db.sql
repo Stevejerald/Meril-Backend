@@ -62,6 +62,17 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS tender_status_history (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  bid_number VARCHAR(100) NOT NULL,
+  status ENUM('proceed', 'win', 'lose', 'on-hold') NOT NULL,
+  remarks TEXT,
+  created_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_bid_number (bid_number),
+  INDEX idx_created_date (created_date)
+);
+
 
 
 
